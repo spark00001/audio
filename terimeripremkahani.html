@@ -1,0 +1,104 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<style>
+*{
+margin:0px;
+box-sizing:border-box;
+cursor:pointer;
+}
+body{
+display:flex;
+flex-direction:column;
+align-items:center;
+background: linear-gradient(to bottom, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.15) 100%), radial-gradient(at top center, rgba(255,255,255,0.40) 0%, rgba(0,0,0,0.40) 120%) #989898;
+ background-blend-mode: multiply,multiply;
+}
+.music-container{
+width:100%;
+max-width:800px;
+padding: 20px;
+text-align:center;
+}
+.music{
+width:150px;
+height:200px;
+object-fit:cover;
+margin: 0 auto;
+border-radius:8px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+position:relative;
+top:0px;
+}
+#music-circle{
+width:200px;
+height:200px;
+border-radius:50%;
+animation:rotates 2s linear infinite;
+}
+@keyframes rotates{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+.button-container{
+padding:30px;
+display:;
+}
+.play-button{
+padding:10px;
+width:100%;
+max-width:200px;
+border:2px solid gold;
+background-color:black;
+color:gold;
+}
+.play-button:hover{
+background-color:gold;
+border:2px solid red;
+color:black;
+box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.pause-button{
+padding:10px;
+width:100%;
+max-width:200px;
+border:2px solid gold;
+background-color:black;
+color:gold;
+}
+.pause-button:hover{
+background-color:gold;
+border:2px solid red;
+color:black;
+box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+</style>
+<head>
+<body>
+<div class="music-container">
+<p id="titleimg"></p>
+<audio class="music" id='play1'><source src='https://github.com/spark00001/hindi-music/raw/refs/heads/main/Teri%20Meri.mp3'></source></audio><br>
+<p id="button"></p>
+<br>
+<p id="lyrics"></p>
+</div>
+</body>
+<script>
+document.getElementById("button").innerHTML="<button class='play-button' onclick='play()'>play</button>";
+document.getElementById("titleimg").innerHTML="<img src='https://i1.sndcdn.com/artworks-000105449528-hgc39r-t500x500.jpg' class='music'>";
+let music = document.getElementById("play1");
+function play(){
+music.play();
+document.getElementById("titleimg").innerHTML="<img src='https://i1.sndcdn.com/artworks-000105449528-hgc39r-t500x500.jpg' id='music-circle'>";
+document.getElementById("button").innerHTML="<button class='pause-button' onclick='pause()'>pause</button>";
+}
+function pause(){
+music.pause();
+document.getElementById("music-circle").style.animation="none";
+document.getElementById("button").innerHTML="<button class='play-button' onclick='play()'>play</button>";
+}
+</script>
+</html>
