@@ -76,6 +76,7 @@ box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
 </style>
+ <link rel="stylesheet" href="/css/song.css">
 <head>
 <body>
 <div class="music-container">
@@ -85,7 +86,9 @@ box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 <br>
 <p id="lyrics"></p>
 </div>
+ <p id="audio"></p>
 </body>
+ <script src="/js/audio_database.js"></script>
 <script>
 document.getElementById("button").innerHTML="<button class='play-button' onclick='play()'>play</button>";
 document.getElementById("titleimg").innerHTML="<img src='https://i1.sndcdn.com/artworks-000105449528-hgc39r-t500x500.jpg' class='music'>";
@@ -101,4 +104,5 @@ document.getElementById("music-circle").style.animation="none";
 document.getElementById("button").innerHTML="<button class='play-button' onclick='play()'>play</button>";
 }
 </script>
+
 </html>
